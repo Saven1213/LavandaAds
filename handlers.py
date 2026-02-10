@@ -1,7 +1,8 @@
 from aiogram import F, Router
 from aiogram.filters import CommandStart
-from aiogram.types import Message, CallbackQuery, InlineKeyboardMarkup, InlineKeyboardButton
+from aiogram.types import Message, CallbackQuery, InlineKeyboardMarkup, InlineKeyboardButton, FSInputFile
 from keyboards import keyboard_price
+import os
 
 router = Router()
 
@@ -43,6 +44,15 @@ async def price_list(callback: CallbackQuery):
          '* - стоимость маркировки рекламы 300руб.\n\n'
          '🤝 %name, зафиксируйте скидку на размещение рекламы до конца дня!\n'
          'Напишите тут или <a href="https://t.me/maks_manshilin?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8E%20%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D1%8B">менеджеру</a> что вы хотели бы забронировать размещение по акции ⬇️')
+
+
+    # current_file_dir = os.path.dirname(os.path.abspath(__file__))
+    # parent_dir = os.path.dirname(current_file_dir)
+    photos_dir = os.path.join(os.getcwd(), 'pictures')
+    photo_path = os.path.join(photos_dir, 'price_list.jpg')
+
+    photo = FSInputFile(photo_path)
+
 
     await callback.message.answer_photo(photo='AgACAgIAAxkBAAMHaYNYKa1vzpSjC83-XL9UYIZ4QkQAAsAPaxtMPRhII0HlBx3ILKEBAAMCAAN5AAM4BA', caption=text, reply_markup=keyboard_price)
 
